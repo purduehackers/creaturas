@@ -146,16 +146,16 @@ body {
                }
 .buttons {
       display: flex;
-      gap: 250px;
+      gap: 100px;
       justify-content: center;
 }
 
-      .gallery:hover, .download:hover, .submit:hover {
+      .gallery:hover, .download:hover, .submit:hover, .clear:hover {
         background-color: white;
       }
 
 
-      .gallery, .download, .submit {
+      .gallery, .download, .submit, .clear {
           padding: 10px 10px;
           font-size: 15px;
           font-weight: 800;

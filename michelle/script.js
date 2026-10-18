@@ -46,3 +46,8 @@ canvas.addEventListener("pointermove", e => {
 window.addEventListener("pointerup", () => drawing = false);
 document.querySelector(".paintbrush").addEventListener("click", useBrush);
 document.querySelector(".eraser").addEventListener("click", useEraser);
+
+
+document.querySelector(".clear").addEventListener("click", () => {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+});
