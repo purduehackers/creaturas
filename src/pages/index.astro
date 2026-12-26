@@ -1,89 +1,93 @@
 ---
-
+const title = "Creatura | Purdue Hackers virtual whiteboard";
+const description = "Draw on the Creatura whiteboard with freehand and shape tools. Save your drawing or submit it to Purdue Hackers.";
+const canonical = "https://creaturas.purduehackers.com/";
 ---
 
 <!DOCTYPE html>
 <html lang="en">
     <head>
-    	<meta charset="UTF-8">
-    	<meta name="viewport"
-    		content="width=device-width, initial-scale=1.0">
-    	<title>Creatura Submission</title>
-    	<script src="https://cdn.tailwindcss.com/3.4.16"></script>
-    	<style>
-    		.draggable {
-    			cursor: move;
-    		}
-    	</style>
+        <meta charset="UTF-8">
+        <meta name="viewport"
+            content="width=device-width, initial-scale=1.0">
+        <title>{title}</title>
+        <link rel="canonical" href={canonical}>
+        <meta name="description" content={description}>
+        <meta property="og:title" content={title}>
+        <meta property="og:description" content={description}>
+        <meta property="og:url" content={canonical}>
+        <meta property="og:type" content="website">
+        <style>
+            * { box-sizing: border-box; }
+            body {
+                display: grid;
+                place-items: center;
+                margin: 0;
+                min-height: 100svh;
+                font: 1rem/1.5 system-ui, sans-serif;
+                background: #dcfce7;
+            }
+            main {
+                background: white;
+                border-radius: .5rem;
+                box-shadow: 0 10px 15px #0001;
+                padding: clamp(1rem, 4vw, 2rem);
+                width: min(100%, 50rem);
+            }
+            h1 { margin: 0; text-align: center; font-size: clamp(1.4rem, 5vw, 1.875rem); }
+            p { text-align: center; margin: .5rem auto 1.5rem; }
+            a { color: inherit; }
+            .board { border: 1px solid #86efac; border-radius: .5rem; padding: .5rem; }
+            canvas { display: block; margin: auto; width: 100%; max-width: 700px; height: auto; touch-action: none; }
+            .controls, .actions, #textInput { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem; }
+            .controls { justify-content: space-between; margin-top: 1rem; }
+            .board .actions { justify-content: end; margin-bottom: .5rem; }
+            #textInput { margin-top: .75rem; }
+            #textInput.hidden { display: none; }
+            button, select, input { padding: .6rem .85rem; border: none; border-radius: .5rem; font: inherit; }
+            select, input { background: #e5e7eb; min-width: 0; max-width: 100%; }
+            button { cursor: pointer; background: #2563eb; color: white; }
+            button:hover { filter: brightness(.9); }
+            #eraserBtn { background: #dc2626; }
+            #saveBtn { background: #15803d; }
+            #submitBtn { background: #eab308; color: #1a1a1a; }
+        </style>
     </head>
-
-    <body class="bg-green-100">
-    	<div class="flex justify-center items-center h-screen">
-    		<div class="max-w-3xl w-full bg-white
-    					shadow-lg rounded-lg p-8">
-    			<h1 class="text-3xl font-semibold
-    					mb-8 text-center">
-    				Virtual Whiteboard
-    			</h1>
-    			<div class="border border-green-300
-    						rounded-lg mb-6 p-4 relative">
-    				<div class="flex justify-center items-center">
-    					<canvas id="whiteboard" width="700" height="500"></canvas>
-    				</div>
-    				<div class="absolute top-0 right-0 p-2">
-    					<button id="clearBtn" class="px-4 py-2 bg-blue-500
-    												text-white rounded-lg
-    												hover:bg-blue-600">
-    						Clear
-    					</button>
-    					<button id="eraserBtn" class="ml-2 px-4 py-2 bg-red-500
-    												text-white rounded-lg
-    												hover:bg-red-600">
-    						Eraser
-    					</button>
-    				</div>
-    			</div>
-    			<div class="flex justify-between items-center mb-4">
-    				<div class="relative flex items-center">
-    					<label for="toolSelect" class="mr-2">
-    						Tool:
-    					</label>
-    					<select id="toolSelect"
-    							class="px-3 py-2 bg-gray-200
-    								rounded-lg appearance-none">
-    						<option value="pen">Pen</option>
-    						<option value="line">Line</option>
-    						<option value="rectangle">Rectangle</option>
-    						<option value="circle">Circle</option>
-    						<option value="text">Text</option>
-    					</select>
-    				</div>
-    				<div>
-    					<button id="saveBtn" class="px-4 py-2 bg-green-500
-    												text-white rounded-lg
-    												hover:bg-green-600">
-    						Save
-    					</button>
-    					<button onsubmit="" id="submitBtn" class="px-4 py-2 bg-yellow-500
-    												text-white rounded-lg
-    												hover:bg-yellow-600">
-    						Submit
-    					</button>
-    				</div>
-    			</div>
-    			<div id="textInput" class="mb-4 hidden">
-    				<input type="text" id="textBox"
-    					class="border border-gray-300 rounded
-    							px-3 py-2 focus:outline-none">
-    				<button id="textBtn"
-    						class="ml-2 px-4 py-2 bg-blue-500
-    							text-white rounded-lg
-    							hover:bg-blue-600">
-    					Add Text
-    				</button>
-    			</div>
-    		</div>
-    	</div>
+    <body>
+        <main>
+            <h1>Creatura Whiteboard</h1>
+            <p>Draw a Creatura, save it as a PNG or submit it to
+                <a href="https://www.purduehackers.com/">Purdue Hackers</a>.
+            </p>
+            <div class="board">
+                <div class="actions">
+                    <button id="clearBtn">Clear</button>
+                    <button id="eraserBtn">Eraser</button>
+                </div>
+                <canvas id="whiteboard" width="700" height="500" aria-label="Creatura drawing area"></canvas>
+            </div>
+            <div class="controls">
+                <div class="actions">
+                    <label for="toolSelect">Tool</label>
+                    <select id="toolSelect">
+                        <option value="pen">Pen</option>
+                        <option value="line">Line</option>
+                        <option value="rectangle">Rectangle</option>
+                        <option value="circle">Circle</option>
+                        <option value="text">Text</option>
+                    </select>
+                </div>
+                <div class="actions">
+                    <button id="saveBtn">Save</button>
+                    <button id="submitBtn">Submit</button>
+                </div>
+            </div>
+            <div id="textInput" class="hidden">
+                <input type="text" aria-label="Text to add" id="textBox">
+                <button id="textBtn">Add Text</button>
+            </div>
+            <noscript>Enable JavaScript to use the whiteboard.</noscript>
+        </main>
     	<script>
     		const canvas = document.getElementById('whiteboard') as HTMLCanvasElement;
 
@@ -100,9 +104,18 @@
     		let drag = false;
     		let dragStartX, dragStartY;
 
-    		function draw(e) {
+            // Scale pointer positions to the original 700 × 500 export, even on a phone.
+            function point(event: PointerEvent) {
+                const rect = canvas.getBoundingClientRect();
+                return {
+                    offsetX: (event.clientX - rect.left) * canvas.width / rect.width,
+                    offsetY: (event.clientY - rect.top) * canvas.height / rect.height,
+                };
+            }
+
+            function draw(e: PointerEvent) {
     			if (!isDrawing) return;
-    			const { offsetX, offsetY } = e;
+                const { offsetX, offsetY } = point(e);
     			context.lineWidth = 2;
     			context.strokeStyle = '#000';
     			context.fillStyle = '#000';
@@ -131,25 +144,32 @@
     				context.stroke();
     			}
     		}
-    		canvas.addEventListener('mousedown', (e) => {
+            canvas.addEventListener('pointerdown', (e) => {
+                canvas.setPointerCapture(e.pointerId);
+                const { offsetX, offsetY } = point(e);
     			isDrawing = true;
-    			if (tool !== 'pen') {
-    				lastX = e.offsetX;
-    				lastY = e.offsetY;
+                if (tool === 'pen') {
+                    lastX = offsetX;
+                    lastY = offsetY;
+                    context.beginPath();
+                    context.moveTo(offsetX, offsetY);
+                } else {
+                    lastX = offsetX;
+                    lastY = offsetY;
     			}
     			if (tool === 'line' || tool === 'rectangle' || tool === 'circle') {
     				drag = true;
-    				dragStartX = e.offsetX;
-    				dragStartY = e.offsetY;
+                    dragStartX = offsetX;
+                    dragStartY = offsetY;
     			}
     		});
-    		canvas.addEventListener('mousemove', (e) => {
+            canvas.addEventListener('pointermove', (e) => {
     			if (tool === 'pen' && isDrawing) {
     				draw(e);
     			} else if (tool === 'line' || tool === 'rectangle'
     										|| tool === 'circle') {
     				if (!drag) return;
-    				const { offsetX, offsetY } = e;
+                    const { offsetX, offsetY } = point(e);
     				context.clearRect(0, 0, canvas.width, canvas.height);
     				shapes.forEach(shape => {
     					if (shape.type === 'line') {
@@ -189,7 +209,12 @@
     				}
     			}
     		});
-    		canvas.addEventListener('mouseup', (e) => {
+            canvas.addEventListener('pointercancel', () => {
+                isDrawing = drag = false;
+            });
+            canvas.addEventListener('pointerup', (e) => {
+                if (!isDrawing) return;
+                const { offsetX, offsetY } = point(e);
     			isDrawing = false;
     			if (tool === 'line' || tool === 'rectangle'
     								|| tool === 'circle') {
@@ -197,11 +222,11 @@
     					type: tool,
     					startX: dragStartX,
     					startY: dragStartY,
-    					endX: e.offsetX,
-    					endY: e.offsetY,
+                        endX: offsetX,
+                        endY: offsetY,
     					radius: Math.sqrt(Math
-    									.pow(e.offsetX - dragStartX, 2) +
-    							Math.pow(e.offsetY - dragStartY, 2))
+                                        .pow(offsetX - dragStartX, 2) +
+                                Math.pow(offsetY - dragStartY, 2))
     				});
     			}
     			drag = false;
@@ -215,9 +240,9 @@
     			.addEventListener('click', () => {
     				tool = 'eraser';
     			});
-    		canvas.addEventListener('mousemove', (e) => {
+            canvas.addEventListener('pointermove', (e) => {
     			if (tool === 'eraser' && isDrawing) {
-    				const { offsetX, offsetY } = e;
+                    const { offsetX, offsetY } = point(e);
     				context.clearRect(offsetX - 5, offsetY - 5, 10, 10);
     			}
     		});

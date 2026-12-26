@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /upload
+
+Sitemap: https://creaturas.purduehackers.com/sitemap.xml
