@@ -1,5 +1,7 @@
 ---
-
+const title = "Creatura | Purdue Hackers virtual whiteboard";
+const description = "Draw on the Creatura whiteboard with freehand and shape tools. Save your drawing or submit it to Purdue Hackers.";
+const canonical = "https://creaturas.purduehackers.com/";
 ---
 
 <!DOCTYPE html>
@@ -8,7 +10,13 @@
     	<meta charset="UTF-8">
     	<meta name="viewport"
     		content="width=device-width, initial-scale=1.0">
-    	<title>Creatura Submission</title>
+        <title>{title}</title>
+        <link rel="canonical" href={canonical}>
+        <meta name="description" content={description}>
+        <meta property="og:title" content={title}>
+        <meta property="og:description" content={description}>
+        <meta property="og:url" content={canonical}>
+        <meta property="og:type" content="website">
     	<script src="https://cdn.tailwindcss.com/3.4.16"></script>
     	<style>
     		.draggable {
